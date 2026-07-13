@@ -295,37 +295,6 @@
             text-shadow: var(--neon-glow);
         }
 
-        /* Phone & Checkout Styling */
-        .phone-input-container {
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .phone-input-container label {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .phone-input {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 15px;
-            border-radius: 12px;
-            color: white;
-            font-size: 1rem;
-            text-align: left;
-            direction: ltr;
-            width: 100%;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .phone-input:focus {
-            border-color: var(--primary-orange);
-        }
-
         /* زر تأكيد الطلبية الأخضر المميز للواتساب */
         .btn-submit {
             background: #25d366; /* لون واتساب أخضر أساسي */
@@ -440,12 +409,6 @@
             </div>
         </div>
 
-        <!-- Phone & Confirm Form -->
-        <div class="phone-input-container">
-            <label for="client-phone">رقم الهاتف لتأكيد طلبك:</label>
-            <input type="tel" id="client-phone" class="phone-input" placeholder="0550000000" oninput="validatePhone()">
-        </div>
-
         <button class="btn-submit" id="submit-btn" disabled onclick="sendOrder()">
             <i class="fa-brands fa-whatsapp"></i>
             تأكيد الطلبية
@@ -531,11 +494,10 @@
         }
 
         function validatePhone() {
-            const phoneInput = document.getElementById("client-phone").value.trim();
             const submitBtn = document.getElementById("submit-btn");
             const hasItems = quantities.some(qty => qty > 0);
 
-            if (phoneInput.length >= 9 && /^\d+$/.test(phoneInput) && hasItems) {
+            if (hasItems) {
                 submitBtn.disabled = false;
             } else {
                 submitBtn.disabled = true;
@@ -543,7 +505,6 @@
         }
 
         function sendOrder() {
-            const phoneClient = document.getElementById("client-phone").value.trim();
             let itemsText = "";
             let totalPrice = 0;
 
@@ -552,15 +513,14 @@
                 if (qty > 0) {
                     const itemTotal = qty * product.price;
                     totalPrice += itemTotal;
-                    itemsText += `${qty} ${product.name} = ${itemTotal} دج\n`;
+                    itemsText += `▪️ ${qty} ${product.name} = ${itemTotal} دج\n`;
                 }
             });
 
-            let message = `طلب جديد من KuKu Wings 🍗🔥\n\n`;
+            let message = `📋 *تفاصيل الطلبية* 📋\n\n`;
             message += `${itemsText}\n`;
-            message += `الإجمالي: ${totalPrice} دج\n\n`;
-            message += `هاتف الزبون: ${phoneClient}\n\n`;
-            message += `يرجى تأكيد طلبية الزبون وتحضيرها للتوصيل 🚀`;
+            message += `*الإجمالي:* ${totalPrice} دج\n\n`;
+            message += `🚚 *يرجى تأكيد الطلبية للتوصيل* 🚚`;
 
             const encodedMessage = encodeURIComponent(message);
             const whatsappURL = `https://wa.me/${storePhoneNumber}?text=${encodedMessage}`;
